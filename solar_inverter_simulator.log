@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 2026-02-05 10:13:42,871 [INFO] Telemetry update thread started
 2026-02-05 10:13:42,871 [INFO] Status=OFF | DC=0.0V | AC=0.0W
 2026-02-05 10:13:42,872 [INFO] Server listening.
@@ -833,3 +834,5 @@
 2026-02-05 10:48:55,018 [INFO] Status=OFF | DC=0.0V | AC=0.0W
 2026-02-05 10:48:57,019 [INFO] Status=OFF | DC=0.0V | AC=0.0W
 2026-02-05 10:48:59,020 [INFO] Status=OFF | DC=0.0V | AC=0.0W
+=======
+>>>>>>> 7ca9dcdedae543a9cb3677e21ed94ddee34612de
