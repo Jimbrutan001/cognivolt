@@ -97,6 +97,7 @@ class Inverter:
         self.dc_current = 0
         self.ac_voltage = 0
         self.ac_power = 0
+        self.energy_today = 0
 
     def set_fault(self, fault_code: int):
         logging.warning(f"Inverter entering FAULT state with code: {fault_code}")
@@ -130,16 +131,7 @@ def updating_task(context, inverter):
             # Read control command (HR 7)
             control_command = slave_context.getValues(3, 7, 1)[0]
 
-            # If an external process has forced the status to OFF, treat it as a STOP command.
-            current_status_in_register = slave_context.getValues(3, 5, 1)[0]
-            if (
-                current_status_in_register == InverterStatus.OFF.value
-                and inverter.status == InverterStatus.RUNNING
-            ):
-                logging.warning(
-                    "Status register was set to OFF externally while RUNNING. Injecting STOP command."
-                )
-                control_command = ControlCommand.STOP.value
+
 
             if control_command != NO_COMMAND:
                 logging.warning(f"Control command {control_command} received")
