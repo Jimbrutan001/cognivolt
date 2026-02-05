@@ -6,6 +6,7 @@ from pymodbus.client import ModbusTcpClient
 INVERTER_IP = "127.0.0.1"
 INVERTER_PORT = 502
 
+
 # Attack parameters
 UNIT_ID_SCAN_RANGE = range(0, 5)  # Range of Unit IDs to check
 REGISTER_SCAN_RANGE = range(0, 50) # Range of Holding Registers to scan
