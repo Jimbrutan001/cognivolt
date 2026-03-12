@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, simpledialog
 import threading
 import time
 import logging
@@ -10,6 +10,7 @@ from pyModbusTCP.client import ModbusClient
 # --------------------------------------------------------------------------- #
 logging.basicConfig(level=logging.INFO)
 
+# INVERTER_IP will be set via dialog
 INVERTER_IP = "127.0.0.1"
 INVERTER_PORT = 502
 UNIT_ID = 1
@@ -37,7 +38,15 @@ STATUS_MAP = {
 class InverterMonitorApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Solar Inverter Monitor")
+        self.root.withdraw() # Hide root during dialog
+        
+        target_ip = simpledialog.askstring("Connect to Inverter", "Enter Inverter IP Address:\n(Leave blank for 127.0.0.1)", parent=self.root)
+        global INVERTER_IP
+        if target_ip:
+            INVERTER_IP = target_ip.strip()
+            
+        self.root.deiconify() # Show root again
+        self.root.title(f"Solar Inverter Monitor ({INVERTER_IP})")
         self.root.geometry("350x250")
 
         self.data = {k: tk.StringVar(value="--") for k in REGISTER_MAP}

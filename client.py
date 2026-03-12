@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, simpledialog
 import threading
 import time
 import logging
@@ -49,7 +49,16 @@ class InverterControlPanel(ttk.Frame):
     def __init__(self, parent):
         super().__init__(parent, padding=10)
         self.parent = parent
-        self.parent.title("Inverter Control Panel")
+        
+        self.parent.withdraw()
+        target_ip = tk.simpledialog.askstring("Connect to Inverter", "Enter Inverter IP Address:\n(Leave blank for 127.0.0.1)", parent=self.parent)
+        global INVERTER_IP
+        if target_ip:
+            INVERTER_IP = target_ip.strip()
+            
+        self.parent.deiconify()
+        
+        self.parent.title(f"Inverter Control Panel ({INVERTER_IP})")
         self.parent.geometry("400x300")
 
         # Data variables

@@ -21,7 +21,7 @@ logging.basicConfig(
 )
 
 # Inverter Simulation Parameters
-HOST = "0.0.0.0"
+HOST = "127.0.0.1"
 LISTEN_PORT = 502
 UPDATE_INTERVAL_SECONDS = 2
 
